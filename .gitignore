@@ -8,3 +8,6 @@ dist/
 coverage/
 
 npm-debug.log*
+
+# Generated Prisma Client
+src/generated/prisma/
