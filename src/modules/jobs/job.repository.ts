@@ -1,18 +1,10 @@
 import { prisma } from "../../infrastructure/database/prisma";
 
 export class JobRepository {
-  async findMany() {
-    return prisma.job.findMany({
-      orderBy: {
-        createdAt: "desc",
-      },
-    });
-  }
-
-  async findById(id: string) {
-    return prisma.job.findUnique({
+  async findEmployerByUserId(userId: string) {
+    return prisma.employerProfile.findUnique({
       where: {
-        id,
+        userId,
       },
     });
   }
@@ -22,7 +14,12 @@ export class JobRepository {
     title: string;
     description: string;
     location: string;
-    type: "FULL_TIME" | "PART_TIME" | "CONTRACT" | "INTERNSHIP" | "FREELANCE";
+    type:
+      | "FULL_TIME"
+      | "PART_TIME"
+      | "CONTRACT"
+      | "INTERNSHIP"
+      | "FREELANCE";
     salaryMin?: number;
     salaryMax?: number;
   }) {
