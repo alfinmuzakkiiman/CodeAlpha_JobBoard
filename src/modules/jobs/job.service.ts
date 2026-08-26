@@ -1,22 +1,9 @@
 import { JobRepository } from "./job.repository";
+import type { CreateJobInput } from "./job.schema";
 
 type CurrentUser = {
   id: string;
   role: "CANDIDATE" | "EMPLOYER";
-};
-
-type CreateJobInput = {
-  title: string;
-  description: string;
-  location: string;
-  type:
-    | "FULL_TIME"
-    | "PART_TIME"
-    | "CONTRACT"
-    | "INTERNSHIP"
-    | "FREELANCE";
-  salaryMin?: number;
-  salaryMax?: number;
 };
 
 export class JobService {
